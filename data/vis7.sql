@@ -2,10 +2,10 @@
     SELECT
     st.CountryRegionCode AS Region,
     CASE 
-        WHEN c.StoreID IS NOT NULL THEN 'Företag'
-        ELSE 'Privatperson'
-    END AS Kundtyp,
-    SUM(soh.TotalDue) / COUNT(DISTINCT soh.SalesOrderID) AS GenomsnittligtOrdervärde
+        WHEN c.StoreID IS NOT NULL THEN 'Company'
+        ELSE 'PrivatePerson'
+    END AS CustomerType,
+    SUM(soh.TotalDue) / COUNT(DISTINCT soh.SalesOrderID) AS AVGOrderSale
 FROM Sales.SalesOrderHeader soh
 JOIN Sales.SalesTerritory st
     ON soh.TerritoryID = st.TerritoryID
@@ -16,8 +16,8 @@ LEFT JOIN Sales.Store s
 GROUP BY
     st.CountryRegionCode,
     CASE 
-        WHEN c.StoreID IS NOT NULL THEN 'Företag'
-        ELSE 'Privatperson'
+        WHEN c.StoreID IS NOT NULL THEN 'Company'
+        ELSE 'PrivatePerson'
     END
 ORDER BY
-    GenomsnittligtOrdervärde DESC;
+    AVGOrderSale DESC;
